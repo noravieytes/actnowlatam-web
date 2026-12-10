@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Act Now Foundation LATAM · Patrocinio fiscal para América Latina</title>
+<meta content="Patrocinador fiscal 501(c)(3) en Florida que conecta a fundaciones y donantes de Estados Unidos con organizaciones de América Latina alineadas con los Objetivos de Desarrollo Sostenible." name="description"/>
+<link href="../logo.png" rel="icon"/>
+<link href="https://actnowlatam.org/" hreflang="en" rel="alternate"/>
+<link href="https://actnowlatam.org/es/" hreflang="es" rel="alternate"/>
+<link href="https://actnowlatam.org/" hreflang="x-default" rel="alternate"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --noche:#0E2A22;--verde:#1C4A3A;--musgo:#E7EEE9;--papel:#FAFBF9;--tinta:#16201B;--gris:#56645C;--linea:#D3DDD6;
+  --oro:#F2A21B;--oro-claro:#FFF3DB;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.0625rem/1.7 var(--serif)}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:var(--verde)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1140px;margin:0 auto;padding-left:1.5rem;padding-right:1.5rem}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,4.2vw,3rem);font-weight:800;color:var(--noche)}
+h3{font-size:1.3rem;font-weight:600;color:var(--noche)}
+p{margin:0 0 1rem;max-width:64ch}
+.lead{font-size:1.2rem;color:var(--gris);margin-top:1.1rem}
+.saltar{position:absolute;left:-9999px}
+.saltar:focus{left:1rem;top:1rem;background:var(--oro);color:var(--tinta);padding:.5rem 1rem;z-index:50}
+.oculto{display:none!important}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(250,251,249,.95);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--linea)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding-top:.7rem;padding-bottom:.7rem}
+.logo img{height:46px;width:auto}
+.menu{display:flex;align-items:center;gap:1.4rem;list-style:none;margin:0;padding:0}
+.menu a{font:500 .95rem var(--display);color:var(--tinta);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a.activo{border-bottom-color:var(--oro)}
+.acciones-top{display:flex;align-items:center;gap:.7rem}
+.btn-donar{font:600 .95rem var(--display);background:var(--noche);color:#fff;text-decoration:none;padding:.6rem 1.1rem;border-radius:999px}
+.btn-donar:hover{background:var(--verde)}
+.idioma{font:600 .85rem var(--display);border:1.5px solid var(--tinta);color:var(--tinta);border-radius:999px;padding:.4rem .8rem;text-decoration:none}
+.idioma:hover{background:var(--tinta);color:#fff}
+.hamburguesa{display:none;background:none;border:0;padding:.4rem;cursor:pointer}
+.hamburguesa span{display:block;width:24px;height:2px;background:var(--tinta);margin:5px 0;transition:transform .2s}
+@media (max-width:1000px){
+  .hamburguesa{display:block}
+  .menu{position:absolute;top:100%;left:0;right:0;background:var(--papel);flex-direction:column;align-items:flex-start;gap:0;padding:.5rem 1.5rem 1.2rem;border-bottom:1px solid var(--linea);display:none}
+  .menu.abierto{display:flex}
+  .menu li{width:100%}
+  .menu a{display:block;padding:.75rem 0;border-bottom:1px solid var(--linea)}
+  .logo img{height:38px}
+}
+
+/* buttons */
+.botones{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-flex;align-items:center;font:600 1rem var(--display);text-decoration:none;padding:.9rem 1.45rem;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.btn-oro{background:var(--oro);color:var(--tinta)}.btn-oro:hover{background:#FFB83D}
+.btn-claro{border-color:rgba(255,255,255,.55);color:#fff}.btn-claro:hover{border-color:#fff}
+.btn-oscuro{background:var(--noche);color:#fff}.btn-oscuro:hover{background:var(--verde)}
+.btn-borde{border-color:var(--noche);color:var(--noche);background:transparent}.btn-borde:hover{background:var(--noche);color:#fff}
+
+/* hero */
+.hero{background:var(--noche);color:#fff;overflow:hidden}
+.hero .wrap{padding-top:5.5rem}
+.hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:800;letter-spacing:-.03em;max-width:16ch}
+.hero .lead{color:rgba(255,255,255,.82);max-width:58ch;font-size:1.22rem;margin:1.6rem 0 2.2rem}
+.puente-ilus{margin:3.5rem 0 0}
+.puente-ilus .cable{fill:none;stroke:#fff;stroke-width:3}
+.puente-ilus .torre,.puente-ilus .tablero{fill:#fff}
+.puente-ilus .agua{fill:#16392E}
+.puente-ilus .orilla{font:600 15px var(--display);fill:rgba(255,255,255,.85)}
+.puente-ilus .orilla-sub{font:400 13px var(--display);fill:rgba(255,255,255,.55)}
+.susp{stroke-width:4;stroke-linecap:round;transform-origin:center bottom;transform-box:fill-box;animation:subir .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d) + 200ms)}
+.halo{stroke-width:7}
+@keyframes subir{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+.puente-pie{text-align:center;font:500 .9rem var(--display);color:rgba(255,255,255,.65);padding:1rem 0 2.2rem;margin:0 auto}
+.confianza{background:#0A211A;color:rgba(255,255,255,.85)}
+.confianza ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;flex-wrap:wrap;gap:.6rem 2.6rem;justify-content:space-between;font:500 .95rem var(--display)}
+.confianza strong{color:#fff;font-weight:600}
+
+section{padding:6rem 0}
+.cabecera{max-width:760px;margin-bottom:3rem}
+.alt{background:var(--musgo)}
+.oscura{background:var(--noche);color:#fff}
+.oscura h2,.oscura h3{color:#fff}
+.oscura .lead{color:rgba(255,255,255,.78)}
+
+
+/* at a glance */
+.vistazo{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media (max-width:960px){.vistazo{grid-template-columns:1fr}}
+.v-item{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:2rem 2rem 1.4rem;border-top:6px solid var(--verde)}
+.v-item:nth-child(2){border-top-color:var(--oro)}
+.v-item:nth-child(3){border-top-color:#1D8FC7}
+.v-item h3{font-size:1.45rem;margin-bottom:.8rem}
+.v-item.destacado{grid-column:1 / -1;background:var(--noche);color:#fff;border-color:var(--noche);border-top-color:var(--oro)}
+.v-item.destacado h3{color:#fff}
+.v-item ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem 2.5rem}
+@media (max-width:860px){.v-item ul{grid-template-columns:1fr}}
+.v-item li{color:rgba(255,255,255,.85);padding-left:1.1rem;border-left:3px solid var(--oro)}
+.v-item li strong{display:block;color:#fff;font-family:var(--display);font-weight:600;font-size:1.08rem}
+
+/* steps */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:paso;list-style:none;margin:0;padding:0}
+.pasos li{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:2rem 1.7rem}
+.pasos li::before{counter-increment:paso;content:counter(paso);font:800 3.2rem/1 var(--display);color:var(--oro);display:block;margin-bottom:1rem}
+.pasos li.medio{background:var(--noche);color:#fff;border-color:var(--noche)}
+.pasos li.medio h3{color:#fff}
+.pasos h3{margin-bottom:.6rem}.pasos p{margin:0;font-size:1rem}
+@media (max-width:860px){.pasos{grid-template-columns:1fr}}
+
+/* tabs (shared) */
+.pestanas{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem;border-bottom:1px solid var(--linea)}
+.pestana{font:600 1rem var(--display);background:none;border:0;border-bottom:3px solid transparent;padding:.9rem .4rem;margin-right:1.2rem;color:var(--gris);cursor:pointer}
+.pestana:hover{color:var(--noche)}
+.pestana[aria-selected="true"]{color:var(--noche);border-bottom-color:var(--oro)}
+.panel-tab{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:start;animation:entrar .25s ease}
+.panel-tab[hidden]{display:none}
+@keyframes entrar{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.panel-tab{grid-template-columns:1fr;gap:1.5rem}}
+.panel-tab h3{font-size:1.9rem;margin-bottom:1rem}
+.beneficios{list-style:none;padding:0;margin:0;background:#fff;border-radius:14px;padding:.5rem 1.8rem}
+.beneficios li{padding:1.1rem 0;border-bottom:1px solid var(--linea)}
+.beneficios li:last-child{border-bottom:0}
+.beneficios h4{font-size:1.05rem;font-weight:600;color:var(--noche);margin-bottom:.2rem}
+.beneficios p{margin:0;font-size:.98rem}
+
+/* stepper + eligibility */
+.proceso-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:2.5rem;align-items:start}
+@media (max-width:960px){.proceso-grid{grid-template-columns:1fr}}
+.stepper{list-style:none;margin:0;padding:0}
+.stepper li{border-left:3px solid rgba(255,255,255,.18);padding:0 0 0 1.6rem;position:relative}
+.stepper li::before{content:"";position:absolute;left:-9px;top:1.15rem;width:15px;height:15px;border-radius:50%;background:var(--noche);border:3px solid rgba(255,255,255,.4)}
+.stepper li.abierto::before{background:var(--oro);border-color:var(--oro)}
+.stepper button{width:100%;text-align:left;background:none;border:0;color:#fff;font:600 1.15rem var(--display);padding:.9rem 0;cursor:pointer;display:flex;justify-content:space-between;gap:1rem}
+.stepper button .num{color:var(--oro);margin-right:.6rem}
+.stepper button::after{content:"+";font-weight:400;color:rgba(255,255,255,.6)}
+.stepper li.abierto button::after{content:"–"}
+.stepper .detalle{padding:0 0 1.2rem;color:rgba(255,255,255,.8);font-size:1rem}
+.stepper .detalle p{margin:0 0 .5rem}
+.stepper .detalle[hidden]{display:none}
+.nota-proceso{margin-top:1.4rem;font-size:.92rem;color:rgba(255,255,255,.6)}
+.chequeo{background:#fff;color:var(--tinta);border-radius:14px;padding:1.8rem}
+.chequeo h3{color:var(--noche);margin-bottom:.4rem}
+.chequeo>p{font-size:.98rem;color:var(--gris)}
+.pregunta{padding:.9rem 0;border-top:1px solid var(--linea)}
+.pregunta p{margin:0 0 .6rem;font-size:.98rem}
+.opciones{display:flex;gap:.5rem}
+.opcion{font:600 .9rem var(--display);border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.opcion[aria-pressed="true"]{background:var(--noche);border-color:var(--noche);color:#fff}
+.resultado{margin-top:1rem;padding:1rem 1.1rem;border-radius:10px;font-size:.98rem}
+.resultado.si{background:#E3F4E6}
+.resultado.casi{background:var(--oro-claro)}
+.resultado p{margin:0 0 .6rem}
+
+/* programs */
+.prog-panel{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.prog-panel[hidden]{display:none}
+@media (max-width:860px){.prog-panel{grid-template-columns:1fr;gap:1.5rem}}
+.ods-tag{display:inline-block;font:600 .82rem var(--display);padding:.25rem .7rem;border-radius:999px;color:#fff;margin-bottom:1rem}
+.lugar{display:block;font:500 .95rem var(--display);color:var(--gris);margin:.4rem 0 1rem}
+.cita{margin:0;padding:1.6rem;background:var(--oro-claro);border-radius:14px;font-size:1.1rem}
+.cita p{margin:0;font-style:italic}
+.cita footer{margin-top:.8rem;font:500 .92rem var(--display);color:var(--gris)}
+.datos-prog{list-style:none;padding:0;margin:1.2rem 0 0}
+.datos-prog li{padding:.6rem 0;border-top:1px solid var(--linea);font-size:.98rem}
+.datos-prog strong{font-family:var(--display);font-weight:600}
+
+/* hub */
+.hub-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.2)}
+.hub-grid div{padding:1.8rem 1.6rem 1.8rem 0;border-right:1px solid rgba(255,255,255,.12)}
+.hub-grid div:last-child{border-right:0}
+.hub-grid div+div{padding-left:1.6rem}
+.hub-grid h3{color:var(--oro);font-size:1.12rem;margin-bottom:.5rem}
+.hub-grid p{color:rgba(255,255,255,.8);font-size:.98rem;margin:0}
+@media (max-width:900px){.hub-grid{grid-template-columns:1fr 1fr}.hub-grid div{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding-left:0!important}}
+@media (max-width:560px){.hub-grid{grid-template-columns:1fr}}
+
+/* sdg explorer */
+.ods-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:.5rem}
+@media (max-width:900px){.ods-grid{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.ods-grid{grid-template-columns:repeat(4,1fr)}}
+.ods-btn{aspect-ratio:1;border:0;border-radius:8px;color:#fff;font:800 1.5rem var(--display);cursor:pointer;position:relative;opacity:.45;transition:opacity .15s,transform .15s}
+.ods-btn.foco{opacity:1}
+.ods-btn:hover{opacity:1;transform:translateY(-2px)}
+.ods-btn[aria-pressed="true"]{opacity:1;outline:3px solid var(--noche);outline-offset:3px}
+.ods-btn.foco::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#fff}
+.ods-leyenda{display:flex;align-items:center;gap:.5rem;font:500 .92rem var(--display);color:var(--gris);margin:1rem 0 0}
+.ods-leyenda i{width:9px;height:9px;border-radius:50%;background:var(--noche);display:inline-block}
+.ods-detalle{margin-top:2rem;background:#fff;border-radius:14px;padding:1.8rem 2rem;border-left:8px solid var(--oro);min-height:150px}
+.ods-detalle h3{font-size:1.5rem;margin-bottom:.6rem}
+.ods-detalle .tipo{font:600 .85rem var(--display);color:var(--gris);display:block;margin-bottom:.4rem}
+
+/* donate */
+.donar{background:var(--oro)}
+.donar h2{color:var(--tinta)}
+.donar .lead{color:#3D3216}
+.formas{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.4rem}
+@media (max-width:860px){.formas{grid-template-columns:1fr}}
+.forma{background:#fff;border-radius:14px;padding:1.8rem;display:flex;flex-direction:column}
+.forma h3{margin-bottom:.5rem}
+.forma p{font-size:.98rem;flex:1}
+.ficha-fiscal{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;font:500 .98rem var(--display)}
+.ficha-fiscal strong{font-weight:700}
+
+/* transparency */
+.trans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media (max-width:860px){.trans-grid{grid-template-columns:1fr}}
+.tarjeta{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:1.8rem}
+.tarjeta h3{font-size:1.15rem;margin-bottom:.6rem}
+.tarjeta p{font-size:.98rem}
+.tarjeta ul{margin:.4rem 0 0;padding-left:1.1rem;font-size:.98rem}
+.tarjeta a{font-family:var(--display);font-weight:600}
+
+/* faq */
+.faq-herramientas{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.5rem}
+.filtro{font:600 .9rem var(--display);border:1.5px solid var(--linea);background:#fff;border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.filtro[aria-pressed="true"]{background:var(--noche);color:#fff;border-color:var(--noche)}
+.buscar{flex:1;min-width:220px;font:400 1rem var(--serif);padding:.6rem 1rem;border:1.5px solid var(--linea);border-radius:999px;background:#fff}
+.faq details{border-bottom:1px solid var(--linea);padding:1.2rem 0}
+.faq summary{cursor:pointer;font:600 1.12rem var(--display);color:var(--noche);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:400;font-size:1.5rem;line-height:1;color:var(--gris)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:.8rem 0 0}
+.sin-resultados{color:var(--gris);font-style:italic}
+.faq .wrap{max-width:900px}
+
+/* contact */
+.canales{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.5rem}
+@media (max-width:760px){.canales{grid-template-columns:1fr}}
+.canal{border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:1.5rem;text-decoration:none;color:#fff;display:block}
+a.canal:hover{border-color:var(--oro)}
+.canal .t{display:block;color:rgba(255,255,255,.7);font:500 .92rem var(--display);margin-bottom:.4rem}
+.canal .v{display:block;font:600 1.12rem var(--display)}
+.pie{background:#081B15;color:rgba(255,255,255,.7);font-size:.92rem;padding:2.5rem 0}
+.pie .wrap{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start}
+.pie img{height:40px;width:auto;background:#fff;padding:6px 10px;border-radius:6px}
+.pie p{max-width:none;margin:0 0 .4rem}
+.pie a{color:#fff}
+@media (max-width:700px){.pie .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="saltar" href="#contenido"><span>Saltar al contenido</span></a>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="#inicio"><img alt="Act Now Foundation LATAM" height="238" src="../logo.png" width="800"/></a>
+<nav aria-label="Principal">
+<ul class="menu" id="menu">
+<li><a href="#quienes-somos"><span>Quiénes somos</span></a></li>
+<li><a href="#como-funciona"><span>Cómo funciona</span></a></li>
+<li><a href="#para-quien"><span>Para quién</span></a></li>
+<li><a href="#programas"><span>Programas</span></a></li>
+<li><a href="#ods"><span>ODS</span></a></li>
+<li><a href="#transparencia"><span>Transparencia</span></a></li>
+<li><a href="#preguntas"><span>Preguntas</span></a></li>
+</ul>
+</nav>
+<div class="acciones-top">
+<a class="btn-donar" href="#donar"><span>Donar</span></a>
+<a class="idioma" href="/" hreflang="en">EN</a>
+
+<button aria-controls="menu" aria-expanded="false" aria-label="Menú" class="hamburguesa" id="hamburguesa"><span></span><span></span><span></span></button>
+</div>
+</div>
+</header>
+<main id="contenido">
+<div class="hero" id="inicio">
+<div class="wrap">
+<h1><span>Fondos de Estados Unidos para proyectos que cambian América Latina</span></h1>
+<p class="lead">Desde Miami, Florida, somos un patrocinador fiscal 501(c)(3) especializado en América Latina. Unimos a fundaciones y donantes estadounidenses con organizaciones locales que trabajan por la alimentación, el campo y las comunidades más vulnerables.</p>
+
+<div class="botones">
+<a class="btn btn-oro" href="#donar"><span>Apoyar un proyecto</span></a>
+<a class="btn btn-claro" href="#proceso"><span>Solicitar patrocinio fiscal</span></a>
+</div>
+<figure aria-hidden="true" class="puente-ilus">
+<svg viewbox="0 0 1200 380">
+<rect class="agua" height="64" width="1200" x="0" y="316"></rect>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:0ms" x1="360.0" x2="360.0" y1="88.3" y2="300"></line>
+<line class="susp" stroke="#E5243B" style="--d:0ms" x1="360.0" x2="360.0" y1="88.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:45ms" x1="390.0" x2="390.0" y1="113.3" y2="300"></line>
+<line class="susp" stroke="#DDA63A" style="--d:45ms" x1="390.0" x2="390.0" y1="113.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:90ms" x1="420.0" x2="420.0" y1="135.0" y2="300"></line>
+<line class="susp" stroke="#4C9F38" style="--d:90ms" x1="420.0" x2="420.0" y1="135.0" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:135ms" x1="450.0" x2="450.0" y1="153.3" y2="300"></line>
+<line class="susp" stroke="#C5192D" style="--d:135ms" x1="450.0" x2="450.0" y1="153.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:180ms" x1="480.0" x2="480.0" y1="168.3" y2="300"></line>
+<line class="susp" stroke="#FF3A21" style="--d:180ms" x1="480.0" x2="480.0" y1="168.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:225ms" x1="510.0" x2="510.0" y1="180.0" y2="300"></line>
+<line class="susp" stroke="#26BDE2" style="--d:225ms" x1="510.0" x2="510.0" y1="180.0" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:270ms" x1="540.0" x2="540.0" y1="188.3" y2="300"></line>
+<line class="susp" stroke="#FCC30B" style="--d:270ms" x1="540.0" x2="540.0" y1="188.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:315ms" x1="570.0" x2="570.0" y1="193.3" y2="300"></line>
+<line class="susp" stroke="#A21942" style="--d:315ms" x1="570.0" x2="570.0" y1="193.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:360ms" x1="600.0" x2="600.0" y1="195.0" y2="300"></line>
+<line class="susp" stroke="#FD6925" style="--d:360ms" x1="600.0" x2="600.0" y1="195.0" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:405ms" x1="630.0" x2="630.0" y1="193.3" y2="300"></line>
+<line class="susp" stroke="#DD1367" style="--d:405ms" x1="630.0" x2="630.0" y1="193.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:450ms" x1="660.0" x2="660.0" y1="188.3" y2="300"></line>
+<line class="susp" stroke="#FD9D24" style="--d:450ms" x1="660.0" x2="660.0" y1="188.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:495ms" x1="690.0" x2="690.0" y1="180.0" y2="300"></line>
+<line class="susp" stroke="#BF8B2E" style="--d:495ms" x1="690.0" x2="690.0" y1="180.0" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:540ms" x1="720.0" x2="720.0" y1="168.3" y2="300"></line>
+<line class="susp" stroke="#3F7E44" style="--d:540ms" x1="720.0" x2="720.0" y1="168.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:585ms" x1="750.0" x2="750.0" y1="153.3" y2="300"></line>
+<line class="susp" stroke="#0A97D9" style="--d:585ms" x1="750.0" x2="750.0" y1="153.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:630ms" x1="780.0" x2="780.0" y1="135.0" y2="300"></line>
+<line class="susp" stroke="#56C02B" style="--d:630ms" x1="780.0" x2="780.0" y1="135.0" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:675ms" x1="810.0" x2="810.0" y1="113.3" y2="300"></line>
+<line class="susp" stroke="#00689D" style="--d:675ms" x1="810.0" x2="810.0" y1="113.3" y2="300"></line>
+<line class="susp halo" stroke="rgba(255,255,255,.35)" style="--d:720ms" x1="840.0" x2="840.0" y1="88.3" y2="300"></line>
+<line class="susp" stroke="#19486A" style="--d:720ms" x1="840.0" x2="840.0" y1="88.3" y2="300"></line>
+<path class="cable" d="M40,292 Q185,170 330,60"></path>
+<path class="cable" d="M330,60 Q600,330 870,60"></path>
+<path class="cable" d="M870,60 Q1015,170 1160,292"></path>
+<rect class="torre" height="268" rx="2" width="16" x="322" y="48"></rect>
+<rect class="torre" height="268" rx="2" width="16" x="862" y="48"></rect>
+<rect class="tablero" height="10" rx="2" width="1200" x="0" y="298"></rect>
+<text class="orilla" x="40" y="350">Estados Unidos</text>
+
+<text class="orilla-sub" x="40" y="370">Fundaciones y donantes</text>
+
+<text class="orilla" text-anchor="end" x="1160" y="350">América Latina</text>
+
+<text class="orilla-sub" text-anchor="end" x="1160" y="370">Organizaciones y comunidades</text>
+
+</svg>
+</figure>
+<p class="puente-pie"><span>17 tirantes, uno por cada Objetivo de Desarrollo Sostenible de la ONU</span></p>
+</div>
+</div>
+<div class="confianza">
+<div class="wrap">
+<ul>
+<li><strong>501(c)(3)</strong> <span>reconocida por el IRS</span></li>
+<li><strong>EIN</strong> 92-3707853</li>
+<li><strong><span>Corporación de Florida</span></strong> <span>desde 2023</span></li>
+<li><strong><span>Alineada</span></strong> <span>con los ODS de la ONU</span></li>
+</ul>
+</div>
+</div>
+<!-- AT A GLANCE -->
+<section class="glance" id="quienes-somos">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Act Now Foundation LATAM en un vistazo</span></h2>
+</div>
+<div class="vistazo">
+<article class="v-item">
+<h3><span>Qué hacemos</span></h3>
+<p>Somos el patrocinador fiscal de proyectos caritativos en América Latina: recibimos donativos deducibles en Estados Unidos, revisamos cada proyecto y entregamos los fondos a organizaciones locales que rinden cuentas de sus resultados.</p>
+
+</article>
+<article class="v-item">
+<h3><span>Dónde</span></h3>
+<p>Nuestra sede está en Hialeah, en el área de Miami, Florida. Nuestros programas actuales están en Guerrero, México, y recibimos solicitudes de organizaciones de toda América Latina.</p>
+
+</article>
+<article class="v-item">
+<h3><span>Por qué</span></h3>
+<p>Muchas organizaciones comunitarias de América Latina no pueden recibir donativos deducibles desde Estados Unidos, y a los donantes estadounidenses les resulta difícil y riesgoso financiar directamente en el extranjero. Así, proyectos valiosos se quedan sin recursos.</p>
+
+</article>
+<article class="v-item destacado">
+<h3><span>Qué nos hace diferentes</span></h3>
+<ul>
+<li><strong>Especializados en América Latina.</strong> La región es todo nuestro enfoque, no una más de muchas.</li>
+
+<li><strong>Bilingües y cercanos.</strong> Trabajamos en español, directamente con las organizaciones en campo.</li>
+
+<li><strong>Más que mover fondos.</strong> Con El Hub, acompañamos a las organizaciones para que estén listas para fundaciones de EE. UU.</li>
+
+<li><strong>Pensado para lo comunitario.</strong> Trabajamos con organizaciones pequeñas y de base, alineadas con los ODS.</li>
+
+</ul>
+</article>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS -->
+<section id="como-funciona">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Cómo funciona el patrocinio fiscal</span></h2>
+<p class="lead">Muchas organizaciones latinoamericanas no pueden recibir donativos deducibles de impuestos en Estados Unidos. Nosotros somos el puente legal y responsable entre ambos lados.</p>
+
+</div>
+<ol class="pasos">
+<li><h3><span>El donante aporta</span></h3><p>Una fundación o persona en EE. UU. dona a Act Now Foundation LATAM y recibe un recibo deducible de impuestos.</p></li>
+<li class="medio"><h3><span>Revisamos y supervisamos</span></h3><p>Evaluamos cada proyecto, verificamos su alineación con los ODS y damos seguimiento al uso de los fondos.</p></li>
+<li><h3><span>El proyecto avanza</span></h3><p>La organización local recibe los recursos, ejecuta su proyecto y reporta avances y resultados.</p></li>
+</ol>
+</div>
+</section>
+<!-- WHO WE SERVE (tabs) -->
+<section class="alt" id="para-quien">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>¿Cómo podemos ayudarte?</span></h2>
+<p class="lead">Elige el perfil que mejor te describe.</p>
+
+</div>
+<div class="tabs" data-tabs="">
+<div class="pestanas" role="tablist">
+<button aria-controls="tp-donantes" aria-selected="true" class="pestana" id="t-donantes" role="tab"><span>Donantes</span></button>
+<button aria-controls="tp-fundaciones" aria-selected="false" class="pestana" id="t-fundaciones" role="tab" tabindex="-1"><span>Fundaciones</span></button>
+<button aria-controls="tp-latam" aria-selected="false" class="pestana" id="t-latam" role="tab" tabindex="-1"><span>Organizaciones latinoamericanas</span></button>
+<button aria-controls="tp-aliados" aria-selected="false" class="pestana" id="t-aliados" role="tab" tabindex="-1"><span>Aliados en EE. UU.</span></button>
+</div>
+<div aria-labelledby="t-donantes" class="panel-tab" id="tp-donantes" role="tabpanel">
+<div>
+<h3><span>Apoya proyectos en América Latina con un recibo deducible en EE. UU.</span></h3>
+<p>Tu donativo llega a organizaciones locales revisadas por nosotros, y recibes un recibo válido para tu declaración de impuestos en Estados Unidos.</p>
+
+<a class="btn btn-oscuro" href="#donar"><span>Ver formas de donar</span></a>
+</div>
+<ul class="beneficios">
+<li><h4><span>Donativos deducibles</span></h4><p>En la medida que lo permita la ley.</p></li>
+<li><h4><span>Elige tu causa</span></h4><p>Puedes apoyar un programa específico o el fondo general.</p></li>
+<li><h4><span>Conoce el resultado</span></h4><p>Te compartimos cómo avanza el proyecto que apoyaste.</p></li>
+</ul>
+</div>
+<div aria-labelledby="t-fundaciones" class="panel-tab" hidden="" id="tp-fundaciones" role="tabpanel">
+<div>
+<h3><span>Financie en América Latina sin los riesgos del financiamiento internacional directo</span></h3>
+<p>Como 501(c)(3) estadounidense, recibimos su subvención y la canalizamos a proyectos revisados, con seguimiento y reportes de resultados.</p>
+
+<a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Fundaci%C3%B3n%20%2F%20Foundation%20grant"><span>Hablar con nosotros</span></a>
+</div>
+<ul class="beneficios">
+<li><h4><span>Un solo receptor en EE. UU.</span></h4><p>Su fundación otorga a una 501(c)(3) pública y nosotros nos encargamos del resto.</p></li>
+<li><h4><span>Conocimiento local</span></h4><p>Trabajamos en español, con organizaciones y comunidades que conocemos.</p></li>
+<li><h4><span>Alineación con los ODS</span></h4><p>Cada proyecto se vincula con los Objetivos de Desarrollo Sostenible.</p></li>
+</ul>
+</div>
+<div aria-labelledby="t-latam" class="panel-tab" hidden="" id="tp-latam" role="tabpanel">
+<div>
+<h3><span>Accede a donantes de EE. UU. sin abrir una entidad allá</span></h3>
+<p>Si tu organización trabaja por la alimentación, el campo, la reducción de la pobreza o los derechos de las mujeres, podemos patrocinar tu proyecto y acompañarte para que esté listo para fundaciones estadounidenses.</p>
+
+<a class="btn btn-oscuro" href="#proceso"><span>Ver el proceso y si calificas</span></a>
+</div>
+<ul class="beneficios">
+<li><h4><span>Patrocinio fiscal</span></h4><p>Recibe donativos de EE. UU. a través de nuestra figura 501(c)(3).</p></li>
+<li><h4><span>Fortalecimiento institucional</span></h4><p>Formalización, expediente de due diligence y medición de resultados.</p></li>
+<li><h4><span>Propuestas en inglés</span></h4><p>Te ayudamos a presentar tu proyecto ante donantes estadounidenses.</p></li>
+</ul>
+</div>
+<div aria-labelledby="t-aliados" class="panel-tab" hidden="" id="tp-aliados" role="tabpanel">
+<div>
+<h3><span>Colaboremos para llegar a más comunidades</span></h3>
+<p>Buscamos alianzas con organizaciones, empresas y universidades en Estados Unidos que quieran sumar recursos, conocimiento o voluntariado a proyectos en América Latina.</p>
+
+<a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Alianza%20%2F%20Partnership"><span>Proponer una alianza</span></a>
+</div>
+<ul class="beneficios">
+<li><h4><span>Empresas</span></h4><p>Programas de donación, voluntariado y responsabilidad social.</p></li>
+<li><h4><span>Universidades</span></h4><p>Investigación aplicada, servicio social y medición de impacto.</p></li>
+<li><h4><span>Organizaciones</span></h4><p>Proyectos conjuntos con socios locales en la región.</p></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- PROCESS + ELIGIBILITY -->
+<section class="oscura" id="proceso">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Proceso para solicitar patrocinio</span></h2>
+<p class="lead">Toca cada etapa para ver qué sucede y qué necesitas.</p>
+
+</div>
+<div class="proceso-grid">
+<div>
+<ol class="stepper" id="stepper">
+<li class="abierto"><button aria-controls="e1" aria-expanded="true"><span><span class="num">1</span><span>Primer contacto</span></span></button>
+<div class="detalle" id="e1"><p>Escríbenos con una descripción breve de tu organización y tu proyecto: qué problema atiende, dónde y a quién beneficia.</p></div></li>
+<li><button aria-controls="e2" aria-expanded="false"><span><span class="num">2</span><span>Revisión de alineación</span></span></button>
+<div class="detalle" hidden="" id="e2"><p>Revisamos que el proyecto sea caritativo, que encaje con nuestra misión y que se vincule con los Objetivos de Desarrollo Sostenible.</p></div></li>
+<li><button aria-controls="e3" aria-expanded="false"><span><span class="num">3</span><span>Due diligence</span></span></button>
+<div class="detalle" hidden="" id="e3"><p>Reunimos los documentos de la organización: constitución legal, responsables, presupuesto y evidencia de su trabajo. Si te falta algo, te acompañamos.</p></div></li>
+<li><button aria-controls="e4" aria-expanded="false"><span><span class="num">4</span><span>Acuerdo de patrocinio</span></span></button>
+<div class="detalle" hidden="" id="e4"><p>Firmamos un acuerdo que define el proyecto, el uso de los fondos y los reportes que se entregarán.</p></div></li>
+<li><button aria-controls="e5" aria-expanded="false"><span><span class="num">5</span><span>Recaudación, entrega y reportes</span></span></button>
+<div class="detalle" hidden="" id="e5"><p>Los donativos para el proyecto se reciben en EE. UU., se entregan según lo acordado y la organización reporta sus avances y resultados.</p></div></li>
+</ol>
+<p class="nota-proceso">Los requisitos y condiciones específicas se acuerdan con cada organización.</p>
+
+</div>
+<div class="chequeo" id="chequeo">
+<h3><span>¿Tu proyecto podría calificar?</span></h3>
+<p>Responde cuatro preguntas rápidas.</p>
+
+<div class="pregunta" data-q=""><p>¿Tu organización trabaja en América Latina?</p><div class="opciones"><button aria-pressed="false" class="opcion" data-v="1"><span>Sí</span></button><button aria-pressed="false" class="opcion" data-v="0">No</button></div></div>
+<div class="pregunta" data-q=""><p>¿El proyecto tiene un fin caritativo, sin fines de lucro?</p><div class="opciones"><button aria-pressed="false" class="opcion" data-v="1"><span>Sí</span></button><button aria-pressed="false" class="opcion" data-v="0">No</button></div></div>
+<div class="pregunta" data-q=""><p>¿Atiende alimentación, agricultura, pobreza, mujeres u otro Objetivo de Desarrollo Sostenible?</p><div class="opciones"><button aria-pressed="false" class="opcion" data-v="1"><span>Sí</span></button><button aria-pressed="false" class="opcion" data-v="0">No</button></div></div>
+<div class="pregunta" data-q=""><p>¿Puedes compartir documentos de tu organización y reportar resultados?</p><div class="opciones"><button aria-pressed="false" class="opcion" data-v="1"><span>Sí</span></button><button aria-pressed="false" class="opcion" data-v="0">No</button></div></div>
+<div aria-live="polite" class="resultado si oculto" id="res-si">
+<p><strong>Tu proyecto podría ser un buen candidato.</strong> Escríbenos y empezamos con el primer contacto.</p>
+
+<a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Solicitud%20de%20patrocinio%20fiscal"><span>Escribirnos</span></a>
+</div>
+<div aria-live="polite" class="resultado casi oculto" id="res-casi">
+<p><strong>Quizá todavía no, pero podemos orientarte.</strong> Muchas organizaciones necesitan primero formalizarse u ordenar su documentación.</p>
+
+<a class="btn btn-borde" href="mailto:info@actnowlatam.org?subject=Orientaci%C3%B3n%20%2F%20Guidance"><span>Pedir orientación</span></a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PROGRAMS (tabs) -->
+<section id="programas">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Programas</span></h2>
+<p class="lead">Proyectos en comunidades de Guerrero, México, donde el apoyo público no siempre llega.</p>
+
+</div>
+<div data-tabs="">
+<div class="pestanas" role="tablist">
+<button aria-controls="pp-cocinas" aria-selected="true" class="pestana" id="tpp-cocinas" role="tab"><span>Cocinas Solidarias</span></button>
+<button aria-controls="pp-mujeres" aria-selected="false" class="pestana" id="tpp-mujeres" role="tab" tabindex="-1"><span>Mujeres por Mujeres</span></button>
+</div>
+<div aria-labelledby="tpp-cocinas" class="prog-panel" id="pp-cocinas" role="tabpanel">
+<div>
+<span class="ods-tag" style="background:#DDA63A"><span>ODS 2 · Hambre cero</span></span>
+<h3><span>Cocinas Solidarias</span></h3>
+<span class="lugar">La Venta, Acapulco, Guerrero</span>
+<p>Comidas diarias para familias en una comunidad con desnutrición persistente. La propia cocina genera empleo local.</p>
+
+<ul class="datos-prog">
+<li><strong><span>Atiende:</span></strong> <span>familias en situación de inseguridad alimentaria</span></li>
+<li><strong><span>Además:</span></strong> <span>empleo para personas de la comunidad</span></li>
+</ul>
+</div>
+<blockquote class="cita">
+<p>“Gracias a Cocinas Solidarias, mi familia tiene tres comidas al día y se generaron empleos en el pueblo que de otra forma no tendríamos.”</p>
+
+<footer>Margarita C., La Venta</footer>
+</blockquote>
+</div>
+<div aria-labelledby="tpp-mujeres" class="prog-panel" hidden="" id="pp-mujeres" role="tabpanel">
+<div>
+<span class="ods-tag" style="background:#E0301E"><span>ODS 5 · Igualdad de género</span></span>
+<h3><span>Mujeres por Mujeres</span></h3>
+<span class="lugar">Guerrero, <span>México</span></span>
+<p>Asesoría legal y acompañamiento emocional para mujeres en situación de vulnerabilidad que no tienen los medios para defenderse.</p>
+
+<ul class="datos-prog">
+<li><strong><span>Atiende:</span></strong> <span>mujeres sin acceso a defensa legal</span></li>
+<li><strong><span>Ofrece:</span></strong> <span>orientación legal y apoyo emocional</span></li>
+</ul>
+</div>
+<div class="cita" style="font-style:normal">
+<p style="font-style:normal">Las historias de este programa se comparten solo con el consentimiento de cada mujer y protegiendo su identidad.</p>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- HUB -->
+<section class="oscura" id="hub">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>El Hub</span></h2>
+<p class="lead">Una plataforma centralizada donde las organizaciones latinoamericanas encuentran financiamiento, capacitación, conocimiento y aliados. Combinamos el trabajo con las comunidades con herramientas digitales.</p>
+
+</div>
+<div class="hub-grid">
+<div><h3><span>Financiamiento</span></h3><p>Acceso a fundaciones de EE. UU. alineadas con cada proyecto.</p></div>
+<div><h3><span>Capacitación</span></h3><p>Formalización, due diligence y postulación a convocatorias.</p></div>
+<div><h3><span>Datos y resultados</span></h3><p>Registro de actividades e indicadores para demostrar impacto.</p></div>
+<div><h3><span>Comunidad</span></h3><p>Participación local, sensibilidad cultural y retroalimentación.</p></div>
+</div>
+</div>
+</section>
+<!-- SDG EXPLORER -->
+<section id="ods">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Nuestra misión y los 17 ODS</span></h2>
+<p class="lead">Promovemos el bienestar social con actividades caritativas, científicas y educativas. Toca un objetivo para ver cómo se relaciona con nuestro trabajo.</p>
+
+</div>
+<div class="ods-grid" id="ods-grid"></div>
+<p class="ods-leyenda"><i></i><span>Objetivos de enfoque de nuestros programas</span></p>
+<div aria-live="polite" class="ods-detalle" id="ods-detalle"></div>
+</div>
+</section>
+<!-- DONATE -->
+<section class="donar" id="donar">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Su donativo cruza el puente</span></h2>
+<p class="lead">Cada aportación llega a proyectos revisados en América Latina y es deducible de impuestos en Estados Unidos en la medida que lo permita la ley.</p>
+
+</div>
+<div class="formas">
+<div class="forma"><h3><span>Donativo individual</span></h3><p>Apoye el fondo general o un programa específico.</p><a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Donativo%20%2F%20Donation"><span>Quiero donar</span></a></div>
+<div class="forma"><h3><span>Subvención de fundación</span></h3><p>Otorgue a una 501(c)(3) estadounidense con proyectos en la región.</p><a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Subvenci%C3%B3n%20%2F%20Grant"><span>Solicitar información</span></a></div>
+<div class="forma"><h3><span>Donativo empresarial</span></h3><p>Sume a su empresa con donativos, igualación o voluntariado.</p><a class="btn btn-oscuro" href="mailto:info@actnowlatam.org?subject=Empresa%20%2F%20Corporate"><span>Hablar con nosotros</span></a></div>
+</div>
+<div class="ficha-fiscal">
+<span><span>Nombre legal:</span> <strong>Act Now Foundation Latam Non Profit Corporation</strong></span>
+<span>EIN: <strong>92-3707853</strong></span>
+<span><span>Estatus:</span> <strong>501(c)(3)</strong></span>
+</div>
+</div>
+</section>
+<!-- TRANSPARENCY -->
+<section class="alt" id="transparencia">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Transparencia y buen gobierno</span></h2>
+<p class="lead">Rendimos cuentas ante donantes, aliados y beneficiarios. Nuestra información fiscal es pública.</p>
+
+</div>
+<div class="trans-grid">
+<div class="tarjeta">
+<h3><span>Registros públicos</span></h3>
+<p>Verifique nuestro estatus 501(c)(3) y nuestras declaraciones anuales ante el IRS.</p>
+
+<ul>
+<li><a href="https://apps.irs.gov/app/eos/" rel="noopener"><span>Búsqueda de exención del IRS</span></a> (EIN 92-3707853)</li>
+<li><a href="https://projects.propublica.org/nonprofits/organizations/923707853" rel="noopener">ProPublica Nonprofit Explorer</a></li>
+</ul>
+</div>
+<div class="tarjeta">
+<h3><span>Gobierno</span></h3>
+<p>La fundación es dirigida por una junta directiva que aprueba los proyectos patrocinados y supervisa el uso de los fondos.</p>
+
+</div>
+<div class="tarjeta">
+<h3><span>Políticas</span></h3>
+<ul>
+<li>Conflicto de interés: la junta declara intereses y se abstiene de votar cuando hay conflicto.</li>
+
+<li>Protección a denunciantes: cualquier persona puede reportar irregularidades sin represalias.</li>
+
+<li>Revisión periódica de los proyectos patrocinados.</li>
+
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section class="faq" id="preguntas">
+<div class="wrap">
+<div class="cabecera">
+<h2><span>Preguntas frecuentes</span></h2>
+</div>
+<div class="faq-herramientas">
+<button aria-pressed="true" class="filtro" data-cat="todas"><span>Todas</span></button>
+<button aria-pressed="false" class="filtro" data-cat="donantes"><span>Donantes</span></button>
+<button aria-pressed="false" class="filtro" data-cat="org"><span>Organizaciones</span></button>
+<button aria-pressed="false" class="filtro" data-cat="general">General</button>
+<input aria-label="Buscar una pregunta" class="buscar" id="buscar" placeholder="Buscar una pregunta" type="search"/>
+</div>
+<div id="faq-lista">
+<details data-cat="general"><summary><span>¿Qué es un patrocinador fiscal?</span></summary><p>Es una organización 501(c)(3) que recibe donativos en nombre de un proyecto que no tiene esa figura en Estados Unidos, y se asegura de que los fondos se usen para fines caritativos.</p></details>
+<details data-cat="donantes"><summary><span>¿Mi donativo es deducible de impuestos?</span></summary><p>Sí. Act Now Foundation LATAM está reconocida por el IRS como organización 501(c)(3) (EIN 92-3707853). Los donativos son deducibles en la medida que lo permita la ley; consulte a su asesor fiscal.</p></details>
+<details data-cat="donantes"><summary><span>¿Puedo donar a un programa específico?</span></summary><p>Sí. Indíquenos qué programa o proyecto desea apoyar y le confirmamos cómo hacerlo.</p></details>
+<details data-cat="donantes"><summary><span>¿Cómo sé que los fondos llegan al proyecto?</span></summary><p>Revisamos cada proyecto antes de patrocinarlo, firmamos un acuerdo sobre el uso de los fondos y damos seguimiento a sus reportes de avance y resultados.</p></details>
+<details data-cat="org"><summary><span>¿Qué organizaciones pueden solicitar patrocinio?</span></summary><p>Organizaciones de América Latina con proyectos caritativos alineados con nuestra misión y con los Objetivos de Desarrollo Sostenible. Use el cuestionario de esta página para una primera orientación.</p></details>
+<details data-cat="org"><summary><span>¿Mi organización necesita estar constituida legalmente?</span></summary><p>Ayuda mucho para el due diligence. Si aún no lo está, podemos orientarle sobre los pasos para formalizarse.</p></details>
+<details data-cat="org"><summary><span>¿El patrocinio tiene costo?</span></summary><p>Las condiciones se acuerdan con cada organización. Escríbanos para conocerlas.</p></details>
+<details data-cat="general"><summary><span>¿En qué países trabajan?</span></summary><p>Nuestros programas actuales están en Guerrero, México. Recibimos solicitudes de organizaciones de toda América Latina.</p></details>
+</div>
+<p class="sin-resultados oculto" id="sin-resultados"><span>No encontramos preguntas con esa palabra. Escríbanos a info@actnowlatam.org.</span></p>
+</div>
+</section>
+<!-- CONTACT -->
+<section class="oscura" id="contacto">
+<div class="wrap">
+<h2><span>Hablemos</span></h2>
+<p class="lead">Elija el motivo y le abrimos un correo con el asunto listo.</p>
+
+<div class="canales">
+<a class="canal" href="mailto:info@actnowlatam.org?subject=Donativo%20%2F%20Donation"><span class="t"><span>Quiero donar</span></span><span class="v">info@actnowlatam.org</span></a>
+<a class="canal" href="mailto:info@actnowlatam.org?subject=Solicitud%20de%20patrocinio%20fiscal"><span class="t"><span>Solicitar patrocinio</span></span><span class="v">info@actnowlatam.org</span></a>
+<a class="canal" href="https://www.instagram.com/actnow.foundationlatam/" rel="noopener"><span class="t">Instagram</span><span class="v">@actnow.foundationlatam</span></a>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="wrap">
+<img alt="Act Now Foundation LATAM" height="238" src="../logo.png" width="800"/>
+<div>
+<p>Act Now Foundation LATAM Non Profit Corporation es una corporación sin fines de lucro de Florida (Doc. N23000005067), reconocida por el IRS como organización exenta 501(c)(3). EIN 92-3707853. Hialeah, Florida.</p>
+
+<p>© 2026 Act Now Foundation LATAM · <a href="/">English</a></p>
+</div>
+</div>
+</footer>
+<script id="ods-datos" type="application/json">{"lbl": "ODS", "focoTxt": "Objetivo de enfoque", "abiertoTxt": "Abiertos a proyectos", "abiertoDesc": "No es uno de nuestros programas actuales, pero podemos patrocinar proyectos de organizaciones latinoamericanas que trabajen por este objetivo.", "goals": [{"n": "Fin de la pobreza", "c": "#E5243B", "foco": true, "d": "Uno de nuestros tres ejes: proyectos que abren oportunidades económicas y mejoran las condiciones de vida en comunidades vulnerables."}, {"n": "Hambre cero", "c": "#DDA63A", "foco": true, "d": "Nuestro eje central: seguridad alimentaria y agricultura sostenible. Cocinas Solidarias ofrece comidas diarias a familias de La Venta, Acapulco."}, {"n": "Salud y bienestar", "c": "#4C9F38", "foco": false, "d": ""}, {"n": "Educación de calidad", "c": "#C5192D", "foco": false, "d": ""}, {"n": "Igualdad de género", "c": "#FF3A21", "foco": true, "d": "Mujeres por Mujeres brinda asesoría legal y acompañamiento emocional a mujeres en situación de vulnerabilidad en Guerrero."}, {"n": "Agua limpia y saneamiento", "c": "#26BDE2", "foco": false, "d": ""}, {"n": "Energía asequible y no contaminante", "c": "#FCC30B", "foco": false, "d": ""}, {"n": "Trabajo decente y crecimiento económico", "c": "#A21942", "foco": false, "d": ""}, {"n": "Industria, innovación e infraestructura", "c": "#FD6925", "foco": false, "d": ""}, {"n": "Reducción de las desigualdades", "c": "#DD1367", "foco": false, "d": ""}, {"n": "Ciudades y comunidades sostenibles", "c": "#FD9D24", "foco": false, "d": ""}, {"n": "Producción y consumo responsables", "c": "#BF8B2E", "foco": false, "d": ""}, {"n": "Acción por el clima", "c": "#3F7E44", "foco": false, "d": ""}, {"n": "Vida submarina", "c": "#0A97D9", "foco": false, "d": ""}, {"n": "Vida de ecosistemas terrestres", "c": "#56C02B", "foco": false, "d": ""}, {"n": "Paz, justicia e instituciones sólidas", "c": "#00689D", "foco": false, "d": ""}, {"n": "Alianzas para lograr los objetivos", "c": "#19486A", "foco": true, "d": "El patrocinio fiscal es una alianza: une a donantes y fundaciones de EE. UU. con organizaciones locales de América Latina."}]}</script>
+<script>
+(function(){
+  /* mobile menu */
+  var hb=document.getElementById('hamburguesa'),menu=document.getElementById('menu');
+  hb.addEventListener('click',function(){var a=menu.classList.toggle('abierto');hb.setAttribute('aria-expanded',a);});
+  menu.addEventListener('click',function(e){if(e.target.closest('a')){menu.classList.remove('abierto');hb.setAttribute('aria-expanded','false');}});
+
+  /* scroll spy */
+  var links=[].slice.call(menu.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(l){l.classList.toggle('activo',l.getAttribute('href')==='#'+en.target.id);});}});},{rootMargin:'-45% 0px -50% 0px'});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute('href'));if(s)io.observe(s);});
+  }
+
+  /* tabs */
+  [].forEach.call(document.querySelectorAll('[data-tabs]'),function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[role=tab]'));
+    function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){sel(t);});
+      t.addEventListener('keydown',function(e){var k=e.key,n=null;if(k==='ArrowRight')n=tabs[(i+1)%tabs.length];if(k==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];if(k==='Home')n=tabs[0];if(k==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();sel(n,true);}});
+    });
+  });
+
+  /* stepper */
+  [].forEach.call(document.querySelectorAll('#stepper button'),function(b){
+    b.addEventListener('click',function(){var li=b.parentNode,open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',!open);document.getElementById(b.getAttribute('aria-controls')).hidden=open;li.classList.toggle('abierto',!open);});
+  });
+
+  /* eligibility */
+  var qs=[].slice.call(document.querySelectorAll('[data-q]'));
+  qs.forEach(function(q){[].forEach.call(q.querySelectorAll('.opcion'),function(o){o.addEventListener('click',function(){[].forEach.call(q.querySelectorAll('.opcion'),function(x){x.setAttribute('aria-pressed',x===o);});evalua();});});});
+  function evalua(){
+    var r=qs.map(function(q){var p=q.querySelector('[aria-pressed=true]');return p?p.dataset.v:null;});
+    var si=document.getElementById('res-si'),casi=document.getElementById('res-casi');
+    if(r.indexOf(null)!==-1){si.classList.add('oculto');casi.classList.add('oculto');return;}
+    var ok=r.every(function(v){return v==='1';});
+    si.classList.toggle('oculto',!ok);casi.classList.toggle('oculto',ok);
+  }
+
+  /* SDG explorer */
+  var D=JSON.parse(document.getElementById('ods-datos').textContent);
+  var grid=document.getElementById('ods-grid'),det=document.getElementById('ods-detalle');
+  D.goals.forEach(function(g,i){
+    var b=document.createElement('button');b.className='ods-btn'+(g.foco?' foco':'');b.style.background=g.c;b.textContent=i+1;
+    b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',D.lbl+' '+(i+1)+': '+g.n);b.title=g.n;
+    b.addEventListener('click',function(){muestra(i);});grid.appendChild(b);
+  });
+  function muestra(i){
+    var g=D.goals[i];
+    [].forEach.call(grid.children,function(b,j){b.setAttribute('aria-pressed',j===i);});
+    det.style.borderLeftColor=g.c;
+    det.innerHTML='';
+    var t=document.createElement('span');t.className='tipo';t.textContent=(g.foco?D.focoTxt:D.abiertoTxt);
+    var h=document.createElement('h3');h.textContent=D.lbl+' '+(i+1)+' · '+g.n;
+    var p=document.createElement('p');p.textContent=g.foco?g.d:D.abiertoDesc;
+    det.appendChild(t);det.appendChild(h);det.appendChild(p);
+  }
+  muestra(1);
+
+  /* FAQ filter + search */
+  var items=[].slice.call(document.querySelectorAll('#faq-lista details')),cat='todas',q='';
+  var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');};
+  function filtra(){var n=0;items.forEach(function(d){var okC=cat==='todas'||d.dataset.cat===cat;var okQ=!q||norm(d.textContent).indexOf(q)!==-1;d.hidden=!(okC&&okQ);if(!d.hidden)n++;});document.getElementById('sin-resultados').classList.toggle('oculto',n>0);}
+  [].forEach.call(document.querySelectorAll('.filtro'),function(f,_,all){f.addEventListener('click',function(){[].forEach.call(document.querySelectorAll('.filtro'),function(x){x.setAttribute('aria-pressed',x===f);});cat=f.dataset.cat;filtra();});});
+  document.getElementById('buscar').addEventListener('input',function(e){q=norm(e.target.value.trim());filtra();});
+})();
+</script>
+</body>
+</html>
