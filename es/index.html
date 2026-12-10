@@ -184,19 +184,35 @@ section{padding:6rem 0}
 @media (max-width:560px){.hub-grid{grid-template-columns:1fr}}
 
 /* sdg explorer */
-.ods-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:.5rem}
-@media (max-width:900px){.ods-grid{grid-template-columns:repeat(6,1fr)}}
-@media (max-width:560px){.ods-grid{grid-template-columns:repeat(4,1fr)}}
-.ods-btn{aspect-ratio:1;border:0;border-radius:8px;color:#fff;font:800 1.5rem var(--display);cursor:pointer;position:relative;opacity:.45;transition:opacity .15s,transform .15s}
-.ods-btn.foco{opacity:1}
-.ods-btn:hover{opacity:1;transform:translateY(-2px)}
-.ods-btn[aria-pressed="true"]{opacity:1;outline:3px solid var(--noche);outline-offset:3px}
-.ods-btn.foco::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#fff}
-.ods-leyenda{display:flex;align-items:center;gap:.5rem;font:500 .92rem var(--display);color:var(--gris);margin:1rem 0 0}
-.ods-leyenda i{width:9px;height:9px;border-radius:50%;background:var(--noche);display:inline-block}
-.ods-detalle{margin-top:2rem;background:#fff;border-radius:14px;padding:1.8rem 2rem;border-left:8px solid var(--oro);min-height:150px}
-.ods-detalle h3{font-size:1.5rem;margin-bottom:.6rem}
-.ods-detalle .tipo{font:600 .85rem var(--display);color:var(--gris);display:block;margin-bottom:.4rem}
+.ods-filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.ods-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:1000px){.ods-cards{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.ods-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.ods-cards{grid-template-columns:1fr}}
+.ods-card[hidden]{display:none}
+.ods-flip{all:unset;box-sizing:border-box;display:block;width:100%;height:340px;perspective:1100px;cursor:pointer;border-radius:14px}
+.ods-flip:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.ods-in{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.ods-flip[aria-pressed="true"] .ods-in{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:1.2rem 1.2rem 1rem}
+.frente{background:var(--c);color:#fff}
+.frente .estado{align-self:flex-start;font:600 .78rem var(--display);background:rgba(255,255,255,.95);color:var(--tinta);padding:.22rem .6rem;border-radius:999px}
+.ods-card[data-state="open"] .frente .estado{background:rgba(0,0,0,.22);color:#fff}
+.frente .n{font:800 4.6rem/1 var(--display);margin-top:auto;letter-spacing:-.04em}
+.frente .nom{font:700 1.2rem/1.15 var(--display);margin-top:.4rem}
+.frente .ver{font:500 .82rem var(--display);opacity:.85;margin-top:.9rem}
+.reverso{background:#fff;color:var(--tinta);transform:rotateY(180deg);border:1px solid var(--linea);border-top:8px solid var(--c);overflow:auto}
+.reverso .n-mini{font:700 .9rem var(--display);color:var(--gris)}
+.reverso .t{display:block;font:700 1.05rem/1.2 var(--display);color:var(--noche);margin:.2rem 0 .6rem}
+.reverso b{display:block;font:600 .8rem var(--display);color:var(--gris);margin-top:.35rem}
+.reverso span.tx{display:block;font-size:.88rem;line-height:1.42;margin-bottom:.3rem}
+.reverso .ayuda{background:var(--musgo);border-radius:8px;padding:.5rem .65rem;margin-top:.3rem}
+@media (prefers-reduced-motion:reduce){.ods-in{transition:none}}
+.ods-cta-card{grid-column:span 3;background:var(--noche);color:#fff;border-radius:14px;padding:1.8rem 2rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.ods-cta-card h3{color:#fff;font-size:1.6rem}
+.ods-cta-card p{margin:0;color:rgba(255,255,255,.82)}
+.ods-cta-card .btn{align-self:flex-start}
+@media (max-width:1000px){.ods-cta-card{grid-column:span 1}}
 
 /* donate */
 .donar{background:var(--oro)}
@@ -590,12 +606,159 @@ a.canal:hover{border-color:var(--oro)}
 <div class="wrap">
 <div class="cabecera">
 <h2><span>Nuestra misión y los 17 ODS</span></h2>
-<p class="lead">Promovemos el bienestar social con actividades caritativas, científicas y educativas. Toca un objetivo para ver cómo se relaciona con nuestro trabajo.</p>
+<p class="lead">Promovemos el bienestar social con actividades caritativas, científicas y educativas. Toca cada tarjeta para conocer el objetivo y cómo ayudamos a lograrlo.</p>
 
 </div>
-<div class="ods-grid" id="ods-grid"></div>
-<p class="ods-leyenda"><i></i><span>Objetivos de enfoque de nuestros programas</span></p>
-<div aria-live="polite" class="ods-detalle" id="ods-detalle"></div>
+<div aria-label="Filtrar objetivos" class="ods-filtros" role="group">
+<button aria-pressed="true" class="filtro" data-ods="all"><span>Los 17</span></button>
+<button aria-pressed="false" class="filtro" data-ods="focus"><span>Programas actuales</span></button>
+<button aria-pressed="false" class="filtro" data-ods="related"><span>Relacionados</span></button>
+<button aria-pressed="false" class="filtro" data-ods="open"><span>Abiertos a patrocinar</span></button>
+</div>
+<ul class="ods-cards" id="ods-cards">
+<li class="ods-card" data-state="focus" style="--c:#E5243B">
+<button aria-label="ODS 1: Fin de la pobreza" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Programa actual</span><span class="n">1</span><span class="nom">Fin de la pobreza</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 1</span><span class="t">Fin de la pobreza</span><b>De qué se trata</b><span class="tx">Poner fin a la pobreza en todas sus formas y en todo el mundo.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Uno de nuestros tres ejes. Nuestros proyectos abren oportunidades económicas en comunidades vulnerables, y Cocinas Solidarias genera empleo local.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#DDA63A">
+<button aria-label="ODS 2: Hambre cero" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Programa actual</span><span class="n">2</span><span class="nom">Hambre cero</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 2</span><span class="t">Hambre cero</span><b>De qué se trata</b><span class="tx">Poner fin al hambre, lograr la seguridad alimentaria y una mejor nutrición, y promover la agricultura sostenible.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Nuestro eje central. Cocinas Solidarias ofrece comidas diarias a familias de La Venta, Acapulco, y apoyamos proyectos de agricultura sostenible.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#4C9F38">
+<button aria-label="ODS 3: Salud y bienestar" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">3</span><span class="nom">Salud y bienestar</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 3</span><span class="t">Salud y bienestar</span><b>De qué se trata</b><span class="tx">Garantizar una vida sana y promover el bienestar de todas las personas, a todas las edades.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de salud comunitaria, nutrición y bienestar de organizaciones latinoamericanas.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#C5192D">
+<button aria-label="ODS 4: Educación de calidad" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">4</span><span class="nom">Educación de calidad</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 4</span><span class="t">Educación de calidad</span><b>De qué se trata</b><span class="tx">Garantizar una educación inclusiva, equitativa y de calidad, y oportunidades de aprendizaje para todos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de educación y alfabetización, y con El Hub capacitamos a organizaciones locales.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#FF3A21">
+<button aria-label="ODS 5: Igualdad de género" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Programa actual</span><span class="n">5</span><span class="nom">Igualdad de género</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 5</span><span class="t">Igualdad de género</span><b>De qué se trata</b><span class="tx">Lograr la igualdad de género y empoderar a todas las mujeres y las niñas.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Mujeres por Mujeres brinda asesoría legal y acompañamiento emocional a mujeres en situación de vulnerabilidad en Guerrero.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#26BDE2">
+<button aria-label="ODS 6: Agua limpia y saneamiento" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">6</span><span class="nom">Agua limpia y saneamiento</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 6</span><span class="t">Agua limpia y saneamiento</span><b>De qué se trata</b><span class="tx">Garantizar el acceso al agua limpia y al saneamiento para todos, con una gestión sostenible.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos que lleven agua limpia y saneamiento a comunidades rurales.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FCC30B">
+<button aria-label="ODS 7: Energía asequible y no contaminante" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">7</span><span class="nom">Energía asequible y no contaminante</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 7</span><span class="t">Energía asequible y no contaminante</span><b>De qué se trata</b><span class="tx">Garantizar el acceso a una energía asequible, fiable, sostenible y moderna.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos comunitarios de energía limpia en la región.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#A21942">
+<button aria-label="ODS 8: Trabajo decente y crecimiento económico" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Relacionado</span><span class="n">8</span><span class="nom">Trabajo decente y crecimiento económico</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 8</span><span class="t">Trabajo decente y crecimiento económico</span><b>De qué se trata</b><span class="tx">Promover el crecimiento económico inclusivo, el empleo pleno y el trabajo decente para todos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Cocinas Solidarias da empleo a personas de la comunidad, y nuestros proyectos fortalecen las economías locales.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FD6925">
+<button aria-label="ODS 9: Industria, innovación e infraestructura" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">9</span><span class="nom">Industria, innovación e infraestructura</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 9</span><span class="t">Industria, innovación e infraestructura</span><b>De qué se trata</b><span class="tx">Construir infraestructura resiliente, promover una industria inclusiva y fomentar la innovación.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de infraestructura comunitaria e innovación local.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#DD1367">
+<button aria-label="ODS 10: Reducción de las desigualdades" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Relacionado</span><span class="n">10</span><span class="nom">Reducción de las desigualdades</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 10</span><span class="t">Reducción de las desigualdades</span><b>De qué se trata</b><span class="tx">Reducir la desigualdad dentro de los países y entre ellos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Nuestro modelo lleva fondos de EE. UU. a comunidades y organizaciones que casi nunca tienen acceso a ellos.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FD9D24">
+<button aria-label="ODS 11: Ciudades y comunidades sostenibles" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">11</span><span class="nom">Ciudades y comunidades sostenibles</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 11</span><span class="t">Ciudades y comunidades sostenibles</span><b>De qué se trata</b><span class="tx">Lograr ciudades y comunidades inclusivas, seguras, resilientes y sostenibles.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos que hagan a las comunidades más seguras y resilientes.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#BF8B2E">
+<button aria-label="ODS 12: Producción y consumo responsables" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">12</span><span class="nom">Producción y consumo responsables</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 12</span><span class="t">Producción y consumo responsables</span><b>De qué se trata</b><span class="tx">Garantizar modalidades de consumo y producción sostenibles.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de producción responsable, como la agricultura local sostenible.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#3F7E44">
+<button aria-label="ODS 13: Acción por el clima" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">13</span><span class="nom">Acción por el clima</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 13</span><span class="t">Acción por el clima</span><b>De qué se trata</b><span class="tx">Adoptar medidas urgentes para combatir el cambio climático y sus efectos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de adaptación al clima, como la agricultura resiliente.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#0A97D9">
+<button aria-label="ODS 14: Vida submarina" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">14</span><span class="nom">Vida submarina</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 14</span><span class="t">Vida submarina</span><b>De qué se trata</b><span class="tx">Conservar y usar de forma sostenible los océanos, los mares y los recursos marinos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos que protejan las costas y apoyen a comunidades pesqueras.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#56C02B">
+<button aria-label="ODS 15: Vida de ecosistemas terrestres" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Abiertos a patrocinar</span><span class="n">15</span><span class="nom">Vida de ecosistemas terrestres</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 15</span><span class="t">Vida de ecosistemas terrestres</span><b>De qué se trata</b><span class="tx">Proteger y restaurar los ecosistemas terrestres, los bosques y la biodiversidad.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Podemos patrocinar proyectos de reforestación, suelos y biodiversidad.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#00689D">
+<button aria-label="ODS 16: Paz, justicia e instituciones sólidas" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Relacionado</span><span class="n">16</span><span class="nom">Paz, justicia e instituciones sólidas</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 16</span><span class="t">Paz, justicia e instituciones sólidas</span><b>De qué se trata</b><span class="tx">Promover sociedades pacíficas e inclusivas, la justicia para todos e instituciones responsables.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">Mujeres por Mujeres ayuda a las mujeres a acceder a la justicia, y nuestras políticas de gobierno nos hacen rendir cuentas.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#19486A">
+<button aria-label="ODS 17: Alianzas para lograr los objetivos" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Programa actual</span><span class="n">17</span><span class="nom">Alianzas para lograr los objetivos</span><span class="ver">Toca para ver más</span></span>
+<span class="cara reverso"><span class="n-mini">ODS 17</span><span class="t">Alianzas para lograr los objetivos</span><b>De qué se trata</b><span class="tx">Fortalecer las alianzas mundiales para lograr todos los objetivos.</span><span class="ayuda"><b>Cómo ayudamos</b><span class="tx">El patrocinio fiscal es una alianza: une a donantes y fundaciones de EE. UU. con organizaciones locales de América Latina.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-cta-card">
+<h3><span>¿Tu proyecto trabaja por alguno de estos objetivos?</span></h3>
+<p>Si tu organización está en América Latina, podemos patrocinarla para que reciba donativos de Estados Unidos.</p>
+
+<a class="btn btn-oro" href="#proceso"><span>Ver si calificas</span></a>
+</li>
+</ul>
 </div>
 </section>
 <!-- DONATE -->
@@ -705,7 +868,6 @@ a.canal:hover{border-color:var(--oro)}
 </div>
 </div>
 </footer>
-<script id="ods-datos" type="application/json">{"lbl": "ODS", "focoTxt": "Objetivo de enfoque", "abiertoTxt": "Abiertos a proyectos", "abiertoDesc": "No es uno de nuestros programas actuales, pero podemos patrocinar proyectos de organizaciones latinoamericanas que trabajen por este objetivo.", "goals": [{"n": "Fin de la pobreza", "c": "#E5243B", "foco": true, "d": "Uno de nuestros tres ejes: proyectos que abren oportunidades económicas y mejoran las condiciones de vida en comunidades vulnerables."}, {"n": "Hambre cero", "c": "#DDA63A", "foco": true, "d": "Nuestro eje central: seguridad alimentaria y agricultura sostenible. Cocinas Solidarias ofrece comidas diarias a familias de La Venta, Acapulco."}, {"n": "Salud y bienestar", "c": "#4C9F38", "foco": false, "d": ""}, {"n": "Educación de calidad", "c": "#C5192D", "foco": false, "d": ""}, {"n": "Igualdad de género", "c": "#FF3A21", "foco": true, "d": "Mujeres por Mujeres brinda asesoría legal y acompañamiento emocional a mujeres en situación de vulnerabilidad en Guerrero."}, {"n": "Agua limpia y saneamiento", "c": "#26BDE2", "foco": false, "d": ""}, {"n": "Energía asequible y no contaminante", "c": "#FCC30B", "foco": false, "d": ""}, {"n": "Trabajo decente y crecimiento económico", "c": "#A21942", "foco": false, "d": ""}, {"n": "Industria, innovación e infraestructura", "c": "#FD6925", "foco": false, "d": ""}, {"n": "Reducción de las desigualdades", "c": "#DD1367", "foco": false, "d": ""}, {"n": "Ciudades y comunidades sostenibles", "c": "#FD9D24", "foco": false, "d": ""}, {"n": "Producción y consumo responsables", "c": "#BF8B2E", "foco": false, "d": ""}, {"n": "Acción por el clima", "c": "#3F7E44", "foco": false, "d": ""}, {"n": "Vida submarina", "c": "#0A97D9", "foco": false, "d": ""}, {"n": "Vida de ecosistemas terrestres", "c": "#56C02B", "foco": false, "d": ""}, {"n": "Paz, justicia e instituciones sólidas", "c": "#00689D", "foco": false, "d": ""}, {"n": "Alianzas para lograr los objetivos", "c": "#19486A", "foco": true, "d": "El patrocinio fiscal es una alianza: une a donantes y fundaciones de EE. UU. con organizaciones locales de América Latina."}]}</script>
 <script>
 (function(){
   /* mobile menu */
@@ -746,25 +908,13 @@ a.canal:hover{border-color:var(--oro)}
     si.classList.toggle('oculto',!ok);casi.classList.toggle('oculto',ok);
   }
 
-  /* SDG explorer */
-  var D=JSON.parse(document.getElementById('ods-datos').textContent);
-  var grid=document.getElementById('ods-grid'),det=document.getElementById('ods-detalle');
-  D.goals.forEach(function(g,i){
-    var b=document.createElement('button');b.className='ods-btn'+(g.foco?' foco':'');b.style.background=g.c;b.textContent=i+1;
-    b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',D.lbl+' '+(i+1)+': '+g.n);b.title=g.n;
-    b.addEventListener('click',function(){muestra(i);});grid.appendChild(b);
-  });
-  function muestra(i){
-    var g=D.goals[i];
-    [].forEach.call(grid.children,function(b,j){b.setAttribute('aria-pressed',j===i);});
-    det.style.borderLeftColor=g.c;
-    det.innerHTML='';
-    var t=document.createElement('span');t.className='tipo';t.textContent=(g.foco?D.focoTxt:D.abiertoTxt);
-    var h=document.createElement('h3');h.textContent=D.lbl+' '+(i+1)+' · '+g.n;
-    var p=document.createElement('p');p.textContent=g.foco?g.d:D.abiertoDesc;
-    det.appendChild(t);det.appendChild(h);det.appendChild(p);
-  }
-  muestra(1);
+  /* SDG flip cards */
+  var cards=[].slice.call(document.querySelectorAll('#ods-cards .ods-card'));
+  cards.forEach(function(li){var b=li.querySelector('.ods-flip');b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});});
+  [].forEach.call(document.querySelectorAll('[data-ods]'),function(f){f.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('[data-ods]'),function(x){x.setAttribute('aria-pressed',x===f);});
+    var s=f.dataset.ods;cards.forEach(function(li){li.hidden=!(s==='all'||li.dataset.state===s);});
+  });});
 
   /* FAQ filter + search */
   var items=[].slice.call(document.querySelectorAll('#faq-lista details')),cat='todas',q='';
