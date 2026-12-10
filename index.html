@@ -184,19 +184,35 @@ section{padding:6rem 0}
 @media (max-width:560px){.hub-grid{grid-template-columns:1fr}}
 
 /* sdg explorer */
-.ods-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:.5rem}
-@media (max-width:900px){.ods-grid{grid-template-columns:repeat(6,1fr)}}
-@media (max-width:560px){.ods-grid{grid-template-columns:repeat(4,1fr)}}
-.ods-btn{aspect-ratio:1;border:0;border-radius:8px;color:#fff;font:800 1.5rem var(--display);cursor:pointer;position:relative;opacity:.45;transition:opacity .15s,transform .15s}
-.ods-btn.foco{opacity:1}
-.ods-btn:hover{opacity:1;transform:translateY(-2px)}
-.ods-btn[aria-pressed="true"]{opacity:1;outline:3px solid var(--noche);outline-offset:3px}
-.ods-btn.foco::after{content:"";position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#fff}
-.ods-leyenda{display:flex;align-items:center;gap:.5rem;font:500 .92rem var(--display);color:var(--gris);margin:1rem 0 0}
-.ods-leyenda i{width:9px;height:9px;border-radius:50%;background:var(--noche);display:inline-block}
-.ods-detalle{margin-top:2rem;background:#fff;border-radius:14px;padding:1.8rem 2rem;border-left:8px solid var(--oro);min-height:150px}
-.ods-detalle h3{font-size:1.5rem;margin-bottom:.6rem}
-.ods-detalle .tipo{font:600 .85rem var(--display);color:var(--gris);display:block;margin-bottom:.4rem}
+.ods-filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.6rem}
+.ods-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+@media (max-width:1000px){.ods-cards{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.ods-cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:460px){.ods-cards{grid-template-columns:1fr}}
+.ods-card[hidden]{display:none}
+.ods-flip{all:unset;box-sizing:border-box;display:block;width:100%;height:340px;perspective:1100px;cursor:pointer;border-radius:14px}
+.ods-flip:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.ods-in{position:relative;display:block;width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.ods-flip[aria-pressed="true"] .ods-in{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:1.2rem 1.2rem 1rem}
+.frente{background:var(--c);color:#fff}
+.frente .estado{align-self:flex-start;font:600 .78rem var(--display);background:rgba(255,255,255,.95);color:var(--tinta);padding:.22rem .6rem;border-radius:999px}
+.ods-card[data-state="open"] .frente .estado{background:rgba(0,0,0,.22);color:#fff}
+.frente .n{font:800 4.6rem/1 var(--display);margin-top:auto;letter-spacing:-.04em}
+.frente .nom{font:700 1.2rem/1.15 var(--display);margin-top:.4rem}
+.frente .ver{font:500 .82rem var(--display);opacity:.85;margin-top:.9rem}
+.reverso{background:#fff;color:var(--tinta);transform:rotateY(180deg);border:1px solid var(--linea);border-top:8px solid var(--c);overflow:auto}
+.reverso .n-mini{font:700 .9rem var(--display);color:var(--gris)}
+.reverso .t{display:block;font:700 1.05rem/1.2 var(--display);color:var(--noche);margin:.2rem 0 .6rem}
+.reverso b{display:block;font:600 .8rem var(--display);color:var(--gris);margin-top:.35rem}
+.reverso span.tx{display:block;font-size:.88rem;line-height:1.42;margin-bottom:.3rem}
+.reverso .ayuda{background:var(--musgo);border-radius:8px;padding:.5rem .65rem;margin-top:.3rem}
+@media (prefers-reduced-motion:reduce){.ods-in{transition:none}}
+.ods-cta-card{grid-column:span 3;background:var(--noche);color:#fff;border-radius:14px;padding:1.8rem 2rem;display:flex;flex-direction:column;justify-content:center;gap:1rem}
+.ods-cta-card h3{color:#fff;font-size:1.6rem}
+.ods-cta-card p{margin:0;color:rgba(255,255,255,.82)}
+.ods-cta-card .btn{align-self:flex-start}
+@media (max-width:1000px){.ods-cta-card{grid-column:span 1}}
 
 /* donate */
 .donar{background:var(--oro)}
@@ -591,11 +607,158 @@ a.canal:hover{border-color:var(--oro)}
 <div class="cabecera">
 <h2><span>Our mission and the 17 SDGs</span></h2>
 
-<p class="lead">We promote social welfare through charitable, scientific, and educational activities. Tap a goal to see how it relates to our work.</p>
+<p class="lead">We promote social welfare through charitable, scientific, and educational activities. Tap each card to learn about the goal and how we help achieve it.</p>
 </div>
-<div class="ods-grid" id="ods-grid"></div>
-<p class="ods-leyenda"><i></i><span>Focus goals of our programs</span></p>
-<div aria-live="polite" class="ods-detalle" id="ods-detalle"></div>
+<div aria-label="Filter goals" class="ods-filtros" role="group">
+<button aria-pressed="true" class="filtro" data-ods="all"><span>All 17</span></button>
+<button aria-pressed="false" class="filtro" data-ods="focus"><span>Current programs</span></button>
+<button aria-pressed="false" class="filtro" data-ods="related"><span>Related</span></button>
+<button aria-pressed="false" class="filtro" data-ods="open"><span>Open to sponsor</span></button>
+</div>
+<ul class="ods-cards" id="ods-cards">
+<li class="ods-card" data-state="focus" style="--c:#E5243B">
+<button aria-label="SDG 1: No poverty" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Current program</span><span class="n">1</span><span class="nom">No poverty</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 1</span><span class="t">No poverty</span><b>What it's about</b><span class="tx">End poverty in all its forms, everywhere.</span><span class="ayuda"><b>How we help</b><span class="tx">One of our three pillars. Our projects open economic opportunities in vulnerable communities, and Solidarity Kitchens create local jobs.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#DDA63A">
+<button aria-label="SDG 2: Zero hunger" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Current program</span><span class="n">2</span><span class="nom">Zero hunger</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 2</span><span class="t">Zero hunger</span><b>What it's about</b><span class="tx">End hunger, achieve food security and better nutrition, and promote sustainable agriculture.</span><span class="ayuda"><b>How we help</b><span class="tx">Our central pillar. Solidarity Kitchens provides daily meals to families in La Venta, Acapulco, and we support sustainable farming projects.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#4C9F38">
+<button aria-label="SDG 3: Good health and well-being" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">3</span><span class="nom">Good health and well-being</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 3</span><span class="t">Good health and well-being</span><b>What it's about</b><span class="tx">Ensure healthy lives and promote well-being for everyone, at every age.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor community health, nutrition, and well-being projects by Latin American organizations.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#C5192D">
+<button aria-label="SDG 4: Quality education" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">4</span><span class="nom">Quality education</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 4</span><span class="t">Quality education</span><b>What it's about</b><span class="tx">Ensure inclusive, equitable, quality education and lifelong learning for all.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor education and literacy projects, and through The Hub we train local organizations.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#FF3A21">
+<button aria-label="SDG 5: Gender equality" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Current program</span><span class="n">5</span><span class="nom">Gender equality</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 5</span><span class="t">Gender equality</span><b>What it's about</b><span class="tx">Achieve gender equality and empower all women and girls.</span><span class="ayuda"><b>How we help</b><span class="tx">Women for Women offers legal advice and emotional support to women in vulnerable situations in Guerrero.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#26BDE2">
+<button aria-label="SDG 6: Clean water and sanitation" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">6</span><span class="nom">Clean water and sanitation</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 6</span><span class="t">Clean water and sanitation</span><b>What it's about</b><span class="tx">Ensure clean water and sanitation for all, managed sustainably.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor projects that bring clean water and sanitation to rural communities.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FCC30B">
+<button aria-label="SDG 7: Affordable and clean energy" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">7</span><span class="nom">Affordable and clean energy</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 7</span><span class="t">Affordable and clean energy</span><b>What it's about</b><span class="tx">Ensure access to affordable, reliable, sustainable, and modern energy.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor community clean-energy projects in the region.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#A21942">
+<button aria-label="SDG 8: Decent work and economic growth" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Related</span><span class="n">8</span><span class="nom">Decent work and economic growth</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 8</span><span class="t">Decent work and economic growth</span><b>What it's about</b><span class="tx">Promote inclusive economic growth, full employment, and decent work for all.</span><span class="ayuda"><b>How we help</b><span class="tx">Solidarity Kitchens create jobs for community members, and our projects strengthen local economies.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FD6925">
+<button aria-label="SDG 9: Industry, innovation and infrastructure" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">9</span><span class="nom">Industry, innovation and infrastructure</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 9</span><span class="t">Industry, innovation and infrastructure</span><b>What it's about</b><span class="tx">Build resilient infrastructure, promote inclusive industry, and foster innovation.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor community infrastructure and local innovation projects.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#DD1367">
+<button aria-label="SDG 10: Reduced inequalities" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Related</span><span class="n">10</span><span class="nom">Reduced inequalities</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 10</span><span class="t">Reduced inequalities</span><b>What it's about</b><span class="tx">Reduce inequality within and among countries.</span><span class="ayuda"><b>How we help</b><span class="tx">Our model brings U.S. funding to communities and organizations that rarely have access to it.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#FD9D24">
+<button aria-label="SDG 11: Sustainable cities and communities" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">11</span><span class="nom">Sustainable cities and communities</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 11</span><span class="t">Sustainable cities and communities</span><b>What it's about</b><span class="tx">Make cities and communities inclusive, safe, resilient, and sustainable.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor projects that make communities safer and more resilient.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#BF8B2E">
+<button aria-label="SDG 12: Responsible consumption and production" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">12</span><span class="nom">Responsible consumption and production</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 12</span><span class="t">Responsible consumption and production</span><b>What it's about</b><span class="tx">Ensure sustainable patterns of consumption and production.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor projects on responsible production, such as sustainable local agriculture.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#3F7E44">
+<button aria-label="SDG 13: Climate action" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">13</span><span class="nom">Climate action</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 13</span><span class="t">Climate action</span><b>What it's about</b><span class="tx">Take urgent action to combat climate change and its impacts.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor climate adaptation projects, such as climate-resilient farming.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#0A97D9">
+<button aria-label="SDG 14: Life below water" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">14</span><span class="nom">Life below water</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 14</span><span class="t">Life below water</span><b>What it's about</b><span class="tx">Conserve and sustainably use oceans, seas, and marine resources.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor projects that protect coasts and support fishing communities.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="open" style="--c:#56C02B">
+<button aria-label="SDG 15: Life on land" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Open to sponsor</span><span class="n">15</span><span class="nom">Life on land</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 15</span><span class="t">Life on land</span><b>What it's about</b><span class="tx">Protect and restore land ecosystems, forests, and biodiversity.</span><span class="ayuda"><b>How we help</b><span class="tx">We can sponsor reforestation, soil, and biodiversity projects.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="related" style="--c:#00689D">
+<button aria-label="SDG 16: Peace, justice and strong institutions" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Related</span><span class="n">16</span><span class="nom">Peace, justice and strong institutions</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 16</span><span class="t">Peace, justice and strong institutions</span><b>What it's about</b><span class="tx">Promote peaceful, inclusive societies, justice for all, and accountable institutions.</span><span class="ayuda"><b>How we help</b><span class="tx">Women for Women helps women access justice, and our governance policies keep us accountable.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-card" data-state="focus" style="--c:#19486A">
+<button aria-label="SDG 17: Partnerships for the goals" aria-pressed="false" class="ods-flip">
+<span class="ods-in">
+<span class="cara frente"><span class="estado">Current program</span><span class="n">17</span><span class="nom">Partnerships for the goals</span><span class="ver">Tap to learn more</span></span>
+<span class="cara reverso"><span class="n-mini">SDG 17</span><span class="t">Partnerships for the goals</span><b>What it's about</b><span class="tx">Strengthen global partnerships to achieve all the goals.</span><span class="ayuda"><b>How we help</b><span class="tx">Fiscal sponsorship is a partnership: it connects U.S. donors and foundations with local organizations in Latin America.</span></span></span>
+</span>
+</button>
+</li>
+<li class="ods-cta-card">
+<h3><span>Does your project work toward one of these goals?</span></h3>
+
+<p>If your organization is in Latin America, we can sponsor it so it can receive donations from the United States.</p>
+<a class="btn btn-oro" href="#proceso"><span>Check if you qualify</span></a>
+</li>
+</ul>
 </div>
 </section>
 <!-- DONATE -->
@@ -705,7 +868,6 @@ a.canal:hover{border-color:var(--oro)}
 </div>
 </div>
 </footer>
-<script id="ods-datos" type="application/json">{"lbl": "SDG", "focoTxt": "Focus goal", "abiertoTxt": "Open to projects", "abiertoDesc": "It is not one of our current programs, but we can sponsor projects by Latin American organizations working toward this goal.", "goals": [{"n": "No poverty", "c": "#E5243B", "foco": true, "d": "One of our three pillars: projects that open economic opportunities and improve living conditions in vulnerable communities."}, {"n": "Zero hunger", "c": "#DDA63A", "foco": true, "d": "Our central pillar: food security and sustainable agriculture. Solidarity Kitchens provides daily meals to families in La Venta, Acapulco."}, {"n": "Good health and well-being", "c": "#4C9F38", "foco": false, "d": ""}, {"n": "Quality education", "c": "#C5192D", "foco": false, "d": ""}, {"n": "Gender equality", "c": "#FF3A21", "foco": true, "d": "Women for Women provides legal advice and emotional support to women in vulnerable situations in Guerrero."}, {"n": "Clean water and sanitation", "c": "#26BDE2", "foco": false, "d": ""}, {"n": "Affordable and clean energy", "c": "#FCC30B", "foco": false, "d": ""}, {"n": "Decent work and economic growth", "c": "#A21942", "foco": false, "d": ""}, {"n": "Industry, innovation and infrastructure", "c": "#FD6925", "foco": false, "d": ""}, {"n": "Reduced inequalities", "c": "#DD1367", "foco": false, "d": ""}, {"n": "Sustainable cities and communities", "c": "#FD9D24", "foco": false, "d": ""}, {"n": "Responsible consumption and production", "c": "#BF8B2E", "foco": false, "d": ""}, {"n": "Climate action", "c": "#3F7E44", "foco": false, "d": ""}, {"n": "Life below water", "c": "#0A97D9", "foco": false, "d": ""}, {"n": "Life on land", "c": "#56C02B", "foco": false, "d": ""}, {"n": "Peace, justice and strong institutions", "c": "#00689D", "foco": false, "d": ""}, {"n": "Partnerships for the goals", "c": "#19486A", "foco": true, "d": "Fiscal sponsorship is a partnership: it connects U.S. donors and foundations with local organizations in Latin America."}]}</script>
 <script>
 (function(){
   /* mobile menu */
@@ -746,25 +908,13 @@ a.canal:hover{border-color:var(--oro)}
     si.classList.toggle('oculto',!ok);casi.classList.toggle('oculto',ok);
   }
 
-  /* SDG explorer */
-  var D=JSON.parse(document.getElementById('ods-datos').textContent);
-  var grid=document.getElementById('ods-grid'),det=document.getElementById('ods-detalle');
-  D.goals.forEach(function(g,i){
-    var b=document.createElement('button');b.className='ods-btn'+(g.foco?' foco':'');b.style.background=g.c;b.textContent=i+1;
-    b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',D.lbl+' '+(i+1)+': '+g.n);b.title=g.n;
-    b.addEventListener('click',function(){muestra(i);});grid.appendChild(b);
-  });
-  function muestra(i){
-    var g=D.goals[i];
-    [].forEach.call(grid.children,function(b,j){b.setAttribute('aria-pressed',j===i);});
-    det.style.borderLeftColor=g.c;
-    det.innerHTML='';
-    var t=document.createElement('span');t.className='tipo';t.textContent=(g.foco?D.focoTxt:D.abiertoTxt);
-    var h=document.createElement('h3');h.textContent=D.lbl+' '+(i+1)+' · '+g.n;
-    var p=document.createElement('p');p.textContent=g.foco?g.d:D.abiertoDesc;
-    det.appendChild(t);det.appendChild(h);det.appendChild(p);
-  }
-  muestra(1);
+  /* SDG flip cards */
+  var cards=[].slice.call(document.querySelectorAll('#ods-cards .ods-card'));
+  cards.forEach(function(li){var b=li.querySelector('.ods-flip');b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');});});
+  [].forEach.call(document.querySelectorAll('[data-ods]'),function(f){f.addEventListener('click',function(){
+    [].forEach.call(document.querySelectorAll('[data-ods]'),function(x){x.setAttribute('aria-pressed',x===f);});
+    var s=f.dataset.ods;cards.forEach(function(li){li.hidden=!(s==='all'||li.dataset.state===s);});
+  });});
 
   /* FAQ filter + search */
   var items=[].slice.call(document.querySelectorAll('#faq-lista details')),cat='todas',q='';
